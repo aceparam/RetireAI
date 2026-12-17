@@ -2,7 +2,7 @@
 
 Your whole financial life on one line: when you can stop working, and how sure that is.
 
-[![Open in CodeSandbox](https://img.shields.io/badge/Open%20in-CodeSandbox-151515?logo=codesandbox&logoColor=white)](https://codesandbox.io/p/github/aceparam/RetireAI/claude/retirement-planning-app-k1sKa)
+[![Open in CodeSandbox](https://img.shields.io/badge/Open%20in-CodeSandbox-151515?logo=codesandbox&logoColor=white)](https://codesandbox.io/p/github/aceparam/RetireAI/main)
 
 ## What it does
 
