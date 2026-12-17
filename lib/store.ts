@@ -4,6 +4,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { Asset, Goal, IncomeSource, Liability, ProfileInputs } from "./types";
 
+const Y = new Date().getFullYear();
+
 let idCounter = 0;
 export const uid = (prefix = "id") => `${prefix}_${Date.now().toString(36)}_${(idCounter++).toString(36)}`;
 
@@ -37,7 +39,7 @@ export const PERSONA_PRESETS: Record<"young" | "midCareer" | "preRetiree", Profi
     ],
     liabilities: [],
     goals: [
-      { id: "g1", name: "Emergency Fund", type: "emergency", targetAmount: 600000, targetYear: 2027, currentSaved: 300000, priority: "high", inflateToTarget: false },
+      { id: "g1", name: "Emergency Fund", type: "emergency", targetAmount: 600000, targetYear: Y + 1, currentSaved: 300000, priority: "high", inflateToTarget: false },
     ],
     incomeSources: [],
   },
@@ -72,8 +74,8 @@ export const PERSONA_PRESETS: Record<"young" | "midCareer" | "preRetiree", Profi
       { id: "l1", name: "Home Loan", type: "homeLoan", balance: 4500000, interestRate: 8.5, emi: 42000 },
     ],
     goals: [
-      { id: "g1", name: "Child's Education", type: "education", targetAmount: 5000000, targetYear: 2034, currentSaved: 1000000, priority: "high", inflateToTarget: true },
-      { id: "g2", name: "Child's Marriage", type: "marriage", targetAmount: 3000000, targetYear: 2040, currentSaved: 200000, priority: "medium", inflateToTarget: true },
+      { id: "g1", name: "Child's Education", type: "education", targetAmount: 5000000, targetYear: Y + 8, currentSaved: 1000000, priority: "high", inflateToTarget: true },
+      { id: "g2", name: "Child's Marriage", type: "marriage", targetAmount: 3000000, targetYear: Y + 14, currentSaved: 200000, priority: "medium", inflateToTarget: true },
     ],
     incomeSources: [],
   },
@@ -106,7 +108,7 @@ export const PERSONA_PRESETS: Record<"young" | "midCareer" | "preRetiree", Profi
     ],
     liabilities: [],
     goals: [
-      { id: "g1", name: "World Tour", type: "travel", targetAmount: 2000000, targetYear: 2030, currentSaved: 500000, priority: "low", inflateToTarget: true },
+      { id: "g1", name: "World Tour", type: "travel", targetAmount: 2000000, targetYear: Y + 4, currentSaved: 500000, priority: "low", inflateToTarget: true },
     ],
     incomeSources: [
       { id: "i1", name: "Rental Income", type: "rental", monthlyAmount: 35000, growthRate: 5, taxable: true },

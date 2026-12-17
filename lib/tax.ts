@@ -78,7 +78,8 @@ export function computeTax(input: TaxInput): TaxResult {
   const slabs = isNew ? NEW_REGIME_SLABS : OLD_REGIME_SLABS;
   const stdDeduction = isNew ? STANDARD_DEDUCTION_NEW : STANDARD_DEDUCTION_OLD;
 
-  // Deductions: new regime only allows standard deduction + employer NPS.
+  // New regime: only the standard deduction applies. 80C, 80D, 24(b) and the
+  // employee's own NPS contribution under 80CCD(1B) are old-regime only.
   let deductions = stdDeduction;
   if (!isNew) {
     deductions +=
@@ -87,10 +88,8 @@ export function computeTax(input: TaxInput): TaxResult {
       Math.min(input.npsContribution, 50000) +
       Math.min(input.homeLoanInterest, 200000) +
       input.otherDeductions;
-  } else {
-    // 80CCD(1B)/(2) employer NPS still allowed in new regime (1B not, employer 2 yes — simplified)
-    deductions += Math.min(input.npsContribution, 50000);
   }
+  deductions = Math.min(deductions, input.grossIncome);
 
   const taxableIncome = Math.max(0, input.grossIncome - deductions);
   const { tax: baseTax, breakup } = computeSlabTax(taxableIncome, slabs);
@@ -103,7 +102,12 @@ export function computeTax(input: TaxInput): TaxResult {
     rebate = Math.min(baseTax, 12500);
   }
 
-  const taxAfterRebate = Math.max(0, baseTax - rebate);
+  let taxAfterRebate = Math.max(0, baseTax - rebate);
+  // Marginal relief (new regime): just above ₹12L, tax can't exceed the income
+  // earned over ₹12L.
+  if (isNew && taxableIncome > 1200000) {
+    taxAfterRebate = Math.min(taxAfterRebate, taxableIncome - 1200000);
+  }
   const cess = taxAfterRebate * 0.04;
   const totalTax = taxAfterRebate + cess;
 

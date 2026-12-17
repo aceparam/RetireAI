@@ -2,138 +2,154 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --primary: 244 75% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 244 75% 96%;
-    --accent-foreground: 244 75% 40%;
-    --border: 214 32% 91%;
-    --input: 214 32% 88%;
-    --ring: 244 75% 58%;
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-    --danger: 0 72% 51%;
-    --danger-foreground: 0 0% 100%;
-    --radius: 0.85rem;
-  }
-
-  .dark {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 96%;
-    --card: 222 44% 11%;
-    --card-foreground: 210 40% 96%;
-    --primary: 245 80% 67%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 245 40% 22%;
-    --accent-foreground: 245 80% 85%;
-    --border: 217 33% 20%;
-    --input: 217 33% 24%;
-    --ring: 245 80% 67%;
-    --success: 142 69% 48%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 55%;
-    --warning-foreground: 222 47% 11%;
-    --danger: 0 72% 58%;
-    --danger-foreground: 0 0% 100%;
-  }
-
-  * {
-    @apply border-border;
-  }
-
-  html,
-  body {
-    /* Guard against any element forcing the page wider than the viewport on
-       mobile. `clip` (unlike `hidden`) doesn't create a scroll container, so
-       the sticky header and 100vh layout keep working. */
-    overflow-x: clip;
-    max-width: 100%;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* SVGs (charts, the readiness gauge) scale down instead of overflowing —
-     they all carry a viewBox, so they stay crisp. */
-  svg {
-    max-width: 100%;
-  }
-
-  /* Smooth theme transitions */
-  body,
-  .themed {
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-  }
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --sunken: #f3f3f3;
+  --ink: #191919;
+  --muted: #666666;
+  --line: #e7e7e7;
+  --axis: #c2c2c2;
+  --accent: #257de0;
+  --accent-ink: #1757ac;
+  --accent-wash: #e9f2fd;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --warn: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --critical-ink: #b42324;
+  /* chart series (fixed order) */
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
+  --s6: #008a17;
+  --band-wide: #cce3fd;
+  --band-mid: #9dc8f7;
+  --median: #1b64be;
 }
 
-@layer utilities {
-  .glass {
-    @apply bg-card/70 backdrop-blur-xl;
-  }
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary via-indigo-500 to-purple-500 bg-clip-text text-transparent;
-  }
-  .gradient-bg {
-    background-image: radial-gradient(
-        60% 60% at 0% 0%,
-        hsl(var(--primary) / 0.12) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        60% 60% at 100% 0%,
-        hsl(280 75% 60% / 0.1) 0%,
-        transparent 55%
-      );
-  }
-  .scrollbar-thin {
-    scrollbar-width: thin;
-  }
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-border rounded-full;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --sunken: #222222;
+  --ink: #efefef;
+  --muted: #9c9c9c;
+  --line: #303030;
+  --axis: #474747;
+  --accent: #338ced;
+  --accent-ink: #84b9f3;
+  --accent-wash: #14273f;
+  --good: #0aac23;
+  --good-ink: #53c556;
+  --warn: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  --critical-ink: #eb6263;
+  --s1: #338ced;
+  --s2: #e76624;
+  --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+  --s6: #0aac23;
+  --band-wide: #11294a;
+  --band-mid: #0f4a96;
+  --median: #84b9f3;
 }
 
-/* Recharts dark-mode tweaks */
-.recharts-cartesian-grid line {
-  stroke: hsl(var(--border));
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
-.recharts-text {
-  fill: hsl(var(--muted-foreground));
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
-.recharts-default-tooltip {
-  border-radius: var(--radius) !important;
-  border: 1px solid hsl(var(--border)) !important;
-  background: hsl(var(--card)) !important;
-  color: hsl(var(--card-foreground)) !important;
+
+*,
+*::before,
+*::after {
+  border-color: var(--line);
+  min-width: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--line) var(--fill, 50%));
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.45s ease-out both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @media print {
   .no-print {
     display: none !important;
-  }
-  body {
-    background: #fff;
   }
 }
